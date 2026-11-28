@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Liquid Navigation Bar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="bg-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="prime-checker" id="prime-checker">
+        <h1>Detect Prime</h1>
+        <p>Enter a whole number to check whether it is prime.</p>
+        <form id="prime-form">
+            <label for="number-input">Number</label>
+            <div class="input-row">
+                <input
+                    id="number-input"
+                    name="number"
+                    type="number"
+                    step="1"
+                    inputmode="numeric"
+                    placeholder="e.g. 17"
+                    required
+                >
+                <button type="submit">Check</button>
+            </div>
+            <p class="result" id="prime-result" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+
+    <main class="prime-checker" id="range-checker" hidden>
+        <h1>Find between two Num</h1>
+        <p>Enter two whole numbers to find all prime numbers between them, inclusive.</p>
+        <form id="range-form">
+            <div class="range-inputs">
+                <div>
+                    <label for="range-start">First number</label>
+                    <input
+                        id="range-start"
+                        name="start"
+                        type="number"
+                        step="1"
+                        inputmode="numeric"
+                        placeholder="e.g. 10"
+                        required
+                    >
+                </div>
+                <div>
+                    <label for="range-end">Second number</label>
+                    <input
+                        id="range-end"
+                        name="end"
+                        type="number"
+                        step="1"
+                        inputmode="numeric"
+                        placeholder="e.g. 50"
+                        required
+                    >
+                </div>
+            </div>
+            <button class="range-submit" type="submit">Find primes</button>
+            <p class="result" id="range-result" role="status" aria-live="polite"></p>
+            <ul class="prime-list" id="prime-list" aria-label="Prime numbers in range"></ul>
+        </form>
+    </main>
+
+    <main class="prime-checker" id="multiple-checker" hidden>
+        <h1>Multiple and divisor</h1>
+        <p>Enter 2 to 20 whole numbers separated by commas.</p>
+        <form id="multiple-form">
+            <label for="multiple-input">Numbers</label>
+            <div class="input-row">
+                <input
+                    id="multiple-input"
+                    name="numbers"
+                    type="text"
+                    inputmode="text"
+                    maxlength="340"
+                    placeholder="e.g. 12, 18, 30"
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit">Calculate</button>
+            </div>
+            <p class="result" id="multiple-result" role="status" aria-live="polite"></p>
+            <div class="math-results" aria-live="polite">
+                <p><span>Least common multiple (LCM)</span><output id="lcm-result">—</output></p>
+                <p><span>Greatest common divisor (GCD)</span><output id="gcd-result">—</output></p>
+            </div>
+        </form>
+    </main>
+
+    <main class="prime-checker" id="decomposition-checker" hidden>
+        <h1>Decomposition</h1>
+        <p>Enter a positive whole number to see its prime factorization and divisors.</p>
+        <form id="decomposition-form">
+            <label for="decomposition-input">Number</label>
+            <div class="input-row">
+                <input
+                    id="decomposition-input"
+                    name="number"
+                    type="number"
+                    min="1"
+                    max="1000000000000"
+                    step="1"
+                    inputmode="numeric"
+                    placeholder="e.g. 360"
+                    required
+                >
+                <button type="submit">Decompose</button>
+            </div>
+            <p class="result" id="decomposition-result" role="status" aria-live="polite"></p>
+            <div class="math-results">
+                <p><span>Prime factorization</span><output id="factorization-result">—</output></p>
+                <p class="math-result-list"><span>Prime divisors</span><output id="prime-divisors-result">—</output></p>
+                <p class="math-result-list"><span>All divisors</span><output id="all-divisors-result">—</output></p>
+            </div>
+        </form>
+    </main>
+
+    <main class="prime-checker" id="about-panel" hidden>
+        <h1>About</h1>
+        <p>Manufacturer: Seyed Mohamad Taha Khaleghi</p>
+    </main>
+
+    <nav class="liquid-nav" id="nav">
+        <div class="liquid-glare-container">
+            <div class="liquid-glare" id="glare"></div>
+        </div>
+
+        <div class="nav-items">
+            <div class="active-pill" id="active-pill"></div>
+
+            <button class="nav-btn active" type="button" data-panel="prime-checker" aria-controls="prime-checker" aria-pressed="true">
+                <div class="btn-content">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    <span>Detect Prime</span>
+                </div>
+            </button>
+
+            <button class="nav-btn" type="button" data-panel="range-checker" aria-controls="range-checker" aria-pressed="false">
+                <div class="btn-content">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                        <circle cx="8" cy="7" r="2"></circle>
+                        <circle cx="16" cy="17" r="2"></circle>
+                    </svg>
+                    <span>Find between two Num</span>
+                </div>
+            </button>
+
+            <button class="nav-btn" type="button" data-panel="multiple-checker" aria-controls="multiple-checker" aria-pressed="false">
+                <div class="btn-content">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 4H5l9 8-9 8h14"></path>
+                    </svg>
+                    <span>Multiple and divisor</span>
+                </div>
+            </button>
+
+            <button class="nav-btn" type="button" data-panel="decomposition-checker" aria-controls="decomposition-checker" aria-pressed="false">
+                <div class="btn-content">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="6" cy="6" r="2"></circle>
+                        <circle cx="18" cy="6" r="2"></circle>
+                        <circle cx="12" cy="18" r="2"></circle>
+                        <path d="M8 6h8M7.5 7.5l3.2 8M16.5 7.5l-3.2 8"></path>
+                    </svg>
+                    <span>Decomposition</span>
+                </div>
+            </button>
+
+            <button class="nav-btn" type="button" data-panel="about-panel" aria-controls="about-panel" aria-pressed="false">
+                <div class="btn-content">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <span>About</span>
+                </div>
+            </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <button class="theme-btn" id="theme-btn" aria-label="Dark Mode Toggle">
+            <div class="theme-icon-wrapper">
+                <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </div>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
